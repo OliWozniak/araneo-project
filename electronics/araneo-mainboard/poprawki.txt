@@ -1,0 +1,24 @@
+1. Ale ty wiez jak działa dioda Schottkyego (prostownicza), co nie? (miałeś w odwrotnej polaryzacji na wejściu przetwornicy)
+2. Korzystaj z symboli mocy. Zmienne lokalne są dla rzeczy lokalnych, a nie dla zasilania
+3. Warto napisać na schemacie (a potem na pcb) ile prądu daje przetwornica. Jest to przydatne przy projektowaniu i analizie.
+4. OBLICZENIA!!! Nawet głupi dzielnik ma jakiś zakres napięć wyjściowych. Potem nie będzie ci się chciało tego drugi raz przeliczać (a będziesz musiał do ADC), dlatego zapisuj obliczenia na schemacie
+5. Podoba mi się jak rozłożyłeś wszystko na schemacie jak na płytce. Nie jest to standard, ale jest to ciekawe (raczej bym tak nie robił)
+6. Do powtarzalnych footprintów (jak serwo) polecam subschematy. Potem można sobie to fajnie zautomatyzować i mieć gotowe do włożenia na płytkę [https://docs.kicad.org/9.0/en/pcbnew/pcbnew.html#multichannel] && [https://www.youtube.com/watch?v=NfD78LV8FTQ]
+7. Na schemaciezamiast ramki narysowałeś ścieżkę. Nie jest to duży błąd, ale ERC będzie krzyczeć
+
+8. Ten głośnik który podepniesz będzie raczej tylko brzęczał/buczył. Żeby mówił potrzebujesz dość sensownego DAC, a Pico go nie ma (nie lepiej dać trazystor+buzzer? Trochę rzerost formy nad treścią)
+
+9. Sprawdź czy twoje IMU (albo PICO) ma rezystory podciągające na liniach I2C. Jak nie ma, to warto je dać, bo będziesz miał trudny problem do debugowania
+10. Rozdzieliłbym też dodatkowe GPIO na osobne złącza. Może to ułatwić prowadzenie ścieżek.
+
+11. Nie pamiętam czy RPI ma te przyciski, ale jak nie ma, to można obsłużyć jeszcze run i 3V3EN (do resetowania procka w razie bugów)
+
+PCB
+9. !!! BARDZO CIEŃKA ŚCIEŻKA DO ZADILANIA LDO !!! -- Takich ścieżek jest więcej. Warto myśleć o prowadzeniu ścieżek zasilania na etapie projektowania
+10. Kondensatory są na wejściu układu nie bez powodu. Zazwyczaj fizycznie trzeba je dawać w miejscu w którym się znajdują na schemacie (stabilizator LDO).
+11. Jak masz ścieżki THT to nie musisz robić przelotek na drugą warstwę (serwomechanizmy)
+12. Generalnie ścieżki są bardzo pogmatwane. Warto starać się prowadzić je równolegle i bez nadmiernego przeplatnia/slalomów. Pokazałem przykład z servo i innymi ścieżkami w tym obszarze. Raczej Pico ciebie nie ogranicza jakie peryferia masz na jakich wyjściach. Warto z tego skorzystać, a nie kombinować z tysiącem przelotek.
+
+13. Warto koło przelotek sygnałowych dawać sąsiadujące przelotki z GND. Pozwala to na wyrównanie impedancji ścieżek i daje tzw. reference place dla ścieżki. [https://resources.altium.com/p/everything-you-need-know-about-stitching-vias]
+
+14. Warto też skompresować/przesunąć w lewo przetwornicę. Może to uwolnić sporo przestrzeni po lewej stronie płytki, bo jest ona mocno niewykorzystana
